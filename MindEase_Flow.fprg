@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flowgorithm fileversion="2.11">
+  <attributes>
+    <attribute name="name" value="MindEase_App_Flow"/>
+    <attribute name="authors" value="MindEase"/>
+    <attribute name="about" value="High-level flowchart for MindEase (Flutter + Supabase)"/>
+  </attributes>
+
+  <function name="Main" type="None">
+    <parameters/>
+    <body>
+
+      <declare name="sessionExists" type="Boolean" array="False"/>
+      <declare name="running" type="Boolean" array="False"/>
+      <declare name="authChoice" type="String" array="False"/>
+      <declare name="authOk" type="Boolean" array="False"/>
+      <declare name="tab" type="String" array="False"/>
+      <declare name="todayMoodExists" type="Boolean" array="False"/>
+
+      <comment text="START APP"/>
+      <output expression="&quot;Splash Screen&quot;" newline="True"/>
+
+      <comment text="Check Supabase session (simulated input)"/>
+      <input variable="sessionExists" prompt="Session exists? (true/false): "/>
+
+      <if expression="sessionExists = true">
+        <then>
+          <output expression="&quot;Session valid -> MainNavigation&quot;" newline="True"/>
+          <assign variable="running" expression="true"/>
+        </then>
+        <else>
+          <output expression="&quot;No session -> Login/Register&quot;" newline="True"/>
+
+          <comment text="AUTH FLOW"/>
+          <input variable="authChoice" prompt="Choose: login / register : "/>
+
+          <if expression="authChoice = &quot;register&quot;">
+            <then>
+              <output expression="&quot;Register: input full_name + email + password&quot;" newline="True"/>
+              <output expression="&quot;Supabase: auth.signUp() + trigger create profiles&quot;" newline="True"/>
+              <output expression="&quot;Success -> back to Login&quot;" newline="True"/>
+            </then>
+            <else>
+              <output expression="&quot;Login: input email + password&quot;" newline="True"/>
+              <output expression="&quot;Supabase: signInWithPassword()&quot;" newline="True"/>
+            </else>
+          </if>
+
+          <input variable="authOk" prompt="Auth success? (true/false): "/>
+
+          <if expression="authOk = true">
+            <then>
+              <output expression="&quot;Auth success -> MainNavigation&quot;" newline="True"/>
+              <assign variable="running" expression="true"/>
+            </then>
+            <else>
+              <output expression="&quot;Auth failed -> End&quot;" newline="True"/>
+              <assign variable="running" expression="false"/>
+            </else>
+          </if>
+        </else>
+      </if>
+
+      <while expression="running = true">
+        <comment text="MAIN NAVIGATION: home/chat/music/profile/exit"/>
+        <input variable="tab" prompt="Choose tab: home/chat/music/profile/exit : "/>
+
+        <if expression="tab = &quot;exit&quot;">
+          <then>
+            <assign variable="running" expression="false"/>
+            <output expression="&quot;Exit App&quot;" newline="True"/>
+          </then>
+          <else>
+
+            <if expression="tab = &quot;home&quot;">
+              <then>
+                <output expression="&quot;HOME: greeting + quick actions&quot;" newline="True"/>
+                <output expression="&quot;HOME: read profiles (full_name, avatar_url)&quot;" newline="True"/>
+                <output expression="&quot;HOME: read today mood + streak + weekly chart&quot;" newline="True"/>
+              </then>
+              <else>
+
+                <if expression="tab = &quot;chat&quot;">
+                  <then>
+                    <output expression="&quot;CHAT: session-based (like ChatGPT)&quot;" newline="True"/>
+                    <output expression="&quot;- getOrCreateActiveSession (<=24h)&quot;" newline="True"/>
+                    <output expression="&quot;- insert curhat user msg&quot;" newline="True"/>
+                    <output expression="&quot;- call Edge Function gemini_chat&quot;" newline="True"/>
+                    <output expression="&quot;- insert curhat AI msg&quot;" newline="True"/>
+                    <output expression="&quot;Chat History: list sessions + new chat + delete&quot;" newline="True"/>
+                  </then>
+                  <else>
+
+                    <if expression="tab = &quot;music&quot;">
+                      <then>
+                        <output expression="&quot;MUSIC: get today mood&quot;" newline="True"/>
+                        <input variable="todayMoodExists" prompt="Today mood exists? (true/false): "/>
+
+                        <if expression="todayMoodExists = true">
+                          <then>
+                            <output expression="&quot;Invoke Edge Function music_recommendations (iTunes)&quot;" newline="True"/>
+                            <output expression="&quot;Show list + play preview 30s + mini player&quot;" newline="True"/>
+                            <output expression="&quot;Stop audio when leaving Music tab&quot;" newline="True"/>
+                          </then>
+                          <else>
+                            <output expression="&quot;No mood today -> CTA Track Mood&quot;" newline="True"/>
+                          </else>
+                        </if>
+                      </then>
+                      <else>
+
+                        <if expression="tab = &quot;profile&quot;">
+                          <then>
+                            <output expression="&quot;PROFILE: load profiles row&quot;" newline="True"/>
+                            <output expression="&quot;Edit profile: full_name, username, location, phone&quot;" newline="True"/>
+                            <output expression="&quot;Upload avatar (storage avatars/<uid>/...) then save avatar_url&quot;" newline="True"/>
+                            <output expression="&quot;Logout -> back to Login&quot;" newline="True"/>
+                          </then>
+                          <else>
+                            <output expression="&quot;Unknown tab input&quot;" newline="True"/>
+                          </else>
+                        </if>
+
+                      </else>
+                    </if>
+
+                  </else>
+                </if>
+
+              </else>
+            </if>
+
+          </else>
+        </if>
+      </while>
+
+      <comment text="END"/>
+    </body>
+  </function>
+</flowgorithm>
