@@ -64,16 +64,6 @@ flutter:
   assets:
     - assets/image/
     - assets/audio/
-    - assets/audio/calm.wav
-    - assets/image/klikme.png
-    - assets/image/wp_chat_screen.jpg
-    - assets/image/pausMindEase.jpg
-    - assets/image/otak_mindEase.jpg
-    - assets/image/logo_minease_1.png
-    - assets/image/otak_mindEase_2.jpg
-    - assets/image/paus.jpg
-    - assets/image/paus1.jpg
-    - assets/image/music.jpg
 
   
 

@@ -91,7 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
         children: [
           Positioned.fill(
             child: Image.asset(
-              'assets/image/paus.jpg',
+              'assets/image/logo_minease_1.png',
               fit: BoxFit.cover,
             ),
           ),
